@@ -1,0 +1,66 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { getCertifications } from '../lib/content';
+import { thumbUrl, imageAlt } from '../lib/image';
+
+const certificates = await getCertifications();
+function displayDate(value?: string | null) {
+  if (!value) return '';
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isNaN(date.getTime()) ? '' :
+    new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date);
+}
+---
+
+{certificates.length > 0 && (
+  <section class="certs" aria-labelledby="certifications-title">
+    <div class="container">
+      <SectionHeading kicker="Certifications" title="Certifications" id="certifications-title" />
+      <ul class="certs__grid">
+        {certificates.map((cert) => {
+          const preview = thumbUrl(cert.image, 720, 0);
+          const full = thumbUrl(cert.image, 1800, 0);
+          const date = displayDate(cert.issueDate);
+          return (
+            <li class="cert">
+              {preview && full && (
+                <a class="cert__image" href={full} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} image`}>
+                  <img src={preview} alt={imageAlt(cert.image, cert.title + ' certificate')} loading="lazy" decoding="async" />
+                </a>
+              )}
+              <div class="cert__body">
+                <h3>{cert.title}</h3>
+                <p>{cert.issuer}</p>
+                {date && cert.issueDate && <time datetime={cert.issueDate}>{date}</time>}
+                {(cert.pdfUrl || cert.verificationUrl) && (
+                  <div class="cert__actions">
+                    {cert.pdfUrl && <Button href={cert.pdfUrl} icon="external" external variant="ghost">View PDF</Button>}
+                    {cert.verificationUrl && <Button href={cert.verificationUrl} icon="external" external variant="ghost">Verify</Button>}
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .certs__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-m);
+  }
+  .cert { min-width: 0; overflow: hidden; background: var(--bg-elevated);
+    border: 1px solid var(--border); border-radius: var(--radius); }
+  .cert__image { display: grid; place-items: center; aspect-ratio: 4 / 3;
+    background: var(--bg-sunken); border-bottom: 1px solid var(--border); padding: var(--space-xs); }
+  .cert__image img { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  .cert__body { display: grid; gap: var(--space-2xs); padding: var(--space-m); overflow-wrap: anywhere; }
+  .cert__body h3 { font-size: var(--text-0); color: var(--text-strong); }
+  .cert__body p, .cert__body time { color: var(--text-muted); font-size: var(--text--1); }
+  .cert__actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+</style>

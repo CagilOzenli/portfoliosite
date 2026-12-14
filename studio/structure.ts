@@ -61,6 +61,12 @@ export const structure: StructureResolver = (S, context) =>
         .icon(MenuIcon)
         .child(S.document().schemaType('navigation').documentId('navigation')),
 
+      S.listItem()
+        .title('Certifications')
+        .id('certifications')
+        .icon(ComponentIcon)
+        .child(S.documentTypeList('certification').title('Certifications')),
+
       S.divider(),
 
       orderableDocumentListDeskItem({

@@ -14,6 +14,7 @@ import navigation from './singletons/navigation';
 // Koleksiyonlar
 import project from './documents/project';
 import systemsLabEntry from './documents/systemsLabEntry';
+import certification from './documents/certification';
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   seo,
@@ -25,4 +26,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   navigation,
   project,
   systemsLabEntry,
+  certification,
 ];

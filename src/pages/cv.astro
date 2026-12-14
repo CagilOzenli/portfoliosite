@@ -1,47 +1,48 @@
 ---
-/**
- * /cv -> Sanity'ye yüklenen CV dosyasına yönlendirir.
- * Site statik olduğu için sunucu tarafı redirect yok; bunun yerine
- * build sırasında CV URL'i alınır ve <meta refresh> ile anında yönlendiren
- * küçük bir sayfa üretilir. CV yoksa nazik bir bilgi sayfası gösterilir.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import { getSiteSettings } from '../lib/content';
+import SectionHeading from '../components/SectionHeading.astro';
+import { getCvOptions, getSiteSettings } from '../lib/content';
 
-const settings = await getSiteSettings();
-const cvUrl = settings.cvUrl;
+const cvs = getCvOptions(await getSiteSettings());
 ---
 
-{
-  cvUrl ? (
-    <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <meta http-equiv="refresh" content={`0; url=${cvUrl}`} />
-        <meta name="robots" content="noindex" />
-        <title>Downloading CV…</title>
-        <link rel="canonical" href={cvUrl} />
-      </head>
-      <body style="font-family: system-ui, sans-serif; background:#15191B; color:#F4F2EC; padding:2rem;">
-        <p>
-          Your download should start automatically. If not,
-          <a href={cvUrl} style="color:#C86B3C;">click here to open the CV</a>.
-        </p>
-        <script is:inline set:html={`location.replace(${JSON.stringify(cvUrl)});`} />
-      </body>
-    </html>
-  ) : (
-    <BaseLayout title="CV" description="Curriculum vitae — Çağıl Özenli." noindex>
-      <div class="container container--narrow">
-        <span class="kicker">CV</span>
-        <h1>CV not uploaded yet</h1>
-        <p style="color:var(--text-muted); margin:1rem 0 2rem; max-width:46ch;">
-          The CV file is managed from the CMS (Site Settings → CV file). Once it's
-          uploaded, this page will link straight to it.
-        </p>
-        <Button href="/contact" icon="arrow">Contact me instead</Button>
-      </div>
-    </BaseLayout>
-  )
-}
+<BaseLayout title="CV" description="Curriculum vitae — Çağıl Özenli.">
+  <section class="container container--narrow" aria-labelledby="cv-title">
+    <SectionHeading kicker="CV" title="Curriculum vitae" as="h1" id="cv-title">
+      <p>Choose the résumé that matches the role you are hiring for.</p>
+    </SectionHeading>
+    {
+      cvs.length > 0 ? (
+        <ul class="cv-list">
+          {cvs.map((cv) => (
+            <li class="cv-card">
+              <div>
+                <h2>{cv.label}</h2>
+                <p>PDF · English</p>
+              </div>
+              <Button href={cv.url} icon="download" external>Open PDF</Button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="cv-empty">
+          <p>CV files are not available yet.</p>
+          <Button href="/contact" icon="arrow">Contact me</Button>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .cv-list, .cv-empty { display: grid; gap: var(--space-m); }
+  .cv-card {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-m); background: var(--bg-elevated);
+    border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-m);
+  }
+  .cv-card h2 { font-size: var(--text-2); }
+  .cv-card p, .cv-empty p { font-size: var(--text--1); color: var(--text-muted); }
+  .cv-empty :global(.btn) { justify-self: start; }
+</style>

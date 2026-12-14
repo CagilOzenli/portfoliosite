@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutBlock from '../components/AboutBlock.astro';
+import CertificationsBlock from '../components/CertificationsBlock.astro';
 ---
 
 <BaseLayout
   title="About"
   description="Game developer focused on gameplay systems. Background, skills, tools and current availability."
 >
-  <AboutBlock as="h1" />
+  <div class="flow">
+    <AboutBlock as="h1" />
+    <CertificationsBlock />
+  </div>
 </BaseLayout>

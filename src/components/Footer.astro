@@ -17,7 +17,7 @@ const email = contact.email || settings.social.email;
       linkedin={linkedin}
       github={github}
       email={email}
-      cvUrl={settings.cvUrl}
+      cvUrl={(settings.unrealCvUrl || settings.unityCvUrl || settings.cvUrl) ? '/cv' : null}
       variant="row"
     />
     <p class="ftr__meta">

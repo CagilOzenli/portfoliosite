@@ -6,6 +6,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SystemsLabCard from '../components/SystemsLabCard.astro';
 import AboutBlock from '../components/AboutBlock.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import CertificationsBlock from '../components/CertificationsBlock.astro';
 import Icon from '../components/Icon.astro';
 import {
   getFeaturedProjects,
@@ -68,6 +69,8 @@ const systemsPreview = systems.length > 0 ? systems.slice(0, 4) : [];
         </a>
       </div>
     </section>
+
+    <CertificationsBlock />
 
     <!-- CONTACT -->
     <ContactBlock />
