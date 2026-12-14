@@ -43,7 +43,7 @@ const github = contact.github || settings.social.github;
       linkedin={linkedin}
       github={github}
       phone={phone}
-      cvUrl={settings.cvUrl}
+      cvUrl={(settings.unrealCvUrl || settings.unityCvUrl || settings.cvUrl) ? '/cv' : null}
       variant="row"
     />
   </div>

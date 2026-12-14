@@ -25,7 +25,7 @@ const items = [
   github && { label: 'GitHub', href: github, icon: 'github' as const, external: true },
   email && { label: 'Email', href: `mailto:${email}`, icon: 'mail' as const, external: false },
   telHref && { label: phone!, href: telHref, icon: 'phone' as const, external: false },
-  cvUrl && { label: 'CV', href: cvUrl, icon: 'download' as const, external: true },
+  cvUrl && { label: 'CV', href: cvUrl, icon: 'download' as const, external: !cvUrl.startsWith('/') },
 ].filter(Boolean) as { label: string; href: string; icon: 'linkedin' | 'github' | 'mail' | 'phone' | 'download'; external: boolean }[];
 ---
 

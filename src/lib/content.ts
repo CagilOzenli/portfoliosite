@@ -10,6 +10,7 @@ import { sanityClient } from './sanity';
 import * as Q from './queries';
 import type {
   About,
+  Certification,
   Contact,
   Hero,
   Navigation,
@@ -54,6 +55,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   siteDescription: 'Game developer — gameplay systems and playable experiences.',
   cvUrl: null,
   cvFileName: null,
+  unrealCvUrl: null,
+  unityCvUrl: null,
   social: {},
 };
 
@@ -120,3 +123,14 @@ export const getSystemsLabSlugs = () =>
 
 export const getSystemsLabEntryBySlug = (slug: string) =>
   safeFetch<SystemsLabEntry | null>(Q.SYSTEMS_LAB_BY_SLUG_QUERY, { slug }, null);
+
+export const getCertifications = () => safeFetch<Certification[]>(Q.CERTIFICATIONS_QUERY, {}, []);
+
+/** Preserve the original CV until at least one specialized PDF is uploaded. */
+export function getCvOptions(settings: SiteSettings): { label: string; url: string }[] {
+  const options: { label: string; url: string }[] = [];
+  if (settings.unrealCvUrl) options.push({ label: 'Unreal Engine CV', url: settings.unrealCvUrl });
+  if (settings.unityCvUrl) options.push({ label: 'Unity CV', url: settings.unityCvUrl });
+  if (!options.length && settings.cvUrl) options.push({ label: 'Game Developer CV', url: settings.cvUrl });
+  return options;
+}

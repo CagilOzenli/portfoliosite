@@ -30,6 +30,8 @@ export interface SiteSettings {
   siteDescription: string;
   cvUrl: string | null;
   cvFileName: string | null;
+  unrealCvUrl?: string | null;
+  unityCvUrl?: string | null;
   social: SocialLinks;
   ogImage?: SanityImage;
 }
@@ -150,3 +152,13 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
   completed: 'GAME PROJECT',
   paused: 'ON HOLD',
 };
+
+export interface Certification {
+  _id: string;
+  title: string;
+  issuer: string;
+  issueDate?: string | null;
+  image?: SanityImage;
+  pdfUrl?: string | null;
+  verificationUrl?: string | null;
+}

@@ -12,6 +12,8 @@ export const SITE_SETTINGS_QUERY = /* groq */ `
   "siteDescription": coalesce(siteDescription, "Game developer — gameplay systems and playable experiences."),
   "cvUrl": cvFile.asset->url,
   "cvFileName": cvFile.asset->originalFilename,
+  "unrealCvUrl": unrealCvFile.asset->url,
+  "unityCvUrl": unityCvFile.asset->url,
   "social": {
     "linkedin": social.linkedin,
     "github": social.github,
@@ -119,4 +121,13 @@ export const SYSTEMS_LAB_BY_SLUG_QUERY = /* groq */ `
   blueprintScreenshots, gif, video, githubLink,
   youtubeVideoId, architectureNote,
   codeFlowSteps[]{ order, stepTitle, explanation, screenshot }
+}`;
+
+/* Published credentials — the client uses the published perspective. */
+export const CERTIFICATIONS_QUERY = /* groq */ `
+*[_type == "certification" && defined(title) && defined(issuer)]
+  | order(issueDate desc, title asc){
+  _id, title, issuer, issueDate, image,
+  "pdfUrl": pdf.asset->url,
+  verificationUrl
 }`;

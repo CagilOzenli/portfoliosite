@@ -25,9 +25,21 @@ export default defineType({
     }),
     defineField({
       name: 'cvFile',
-      title: 'CV file (PDF)',
+      title: 'Legacy CV file (PDF)',
       type: 'file',
-      description: 'Sitedeki "Download CV" / /cv linki bu dosyaya gider. Yeni sürüm için sadece dosyayı değiştir.',
+      description: 'Eski CV. Yeni Unreal veya Unity CV yüklenene kadar yedek olarak gösterilir.',
+      options: { accept: '.pdf' },
+    }),
+    defineField({
+      name: 'unrealCvFile',
+      title: 'Unreal Engine CV (PDF)',
+      type: 'file',
+      options: { accept: '.pdf' },
+    }),
+    defineField({
+      name: 'unityCvFile',
+      title: 'Unity CV (PDF)',
+      type: 'file',
       options: { accept: '.pdf' },
     }),
     defineField({
