@@ -10,6 +10,13 @@ export default defineType({
     defineField({ name: 'title', title: 'Certificate name', type: 'string', validation: (Rule) => Rule.required() }),
     defineField({ name: 'issuer', title: 'Issuing organization', type: 'string', validation: (Rule) => Rule.required() }),
     defineField({
+      name: 'displayOrder',
+      title: 'Display order',
+      type: 'number',
+      description: '1 = first, 2 = second, and so on. Leave blank to show after manually ordered certificates.',
+      validation: (Rule) => Rule.integer().min(1).max(999999),
+    }),
+    defineField({
       name: 'issueDate', title: 'Issue date', type: 'date',
       options: { dateFormat: 'YYYY-MM-DD' },
       description: 'Optional. Leave blank if the exact date is unknown.',
@@ -25,6 +32,9 @@ export default defineType({
       validation: (Rule) => Rule.uri({ scheme: ['https', 'http'] }),
     }),
   ],
-  orderings: [{ title: 'Newest first', name: 'newest', by: [{ field: 'issueDate', direction: 'desc' }] }],
+  orderings: [
+    { title: 'Display order', name: 'displayOrder', by: [{ field: 'displayOrder', direction: 'asc' }, { field: 'issueDate', direction: 'desc' }, { field: 'title', direction: 'asc' }] },
+    { title: 'Newest first', name: 'newest', by: [{ field: 'issueDate', direction: 'desc' }] },
+  ],
   preview: { select: { title: 'title', subtitle: 'issuer', media: 'image' } },
 });

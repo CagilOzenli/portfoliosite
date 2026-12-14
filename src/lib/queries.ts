@@ -126,7 +126,7 @@ export const SYSTEMS_LAB_BY_SLUG_QUERY = /* groq */ `
 /* Published credentials — the client uses the published perspective. */
 export const CERTIFICATIONS_QUERY = /* groq */ `
 *[_type == "certification" && defined(title) && defined(issuer)]
-  | order(issueDate desc, title asc){
+  | order(coalesce(displayOrder, 1000000) asc, issueDate desc, title asc, _id asc){
   _id, title, issuer, issueDate, image,
   "pdfUrl": pdf.asset->url,
   verificationUrl

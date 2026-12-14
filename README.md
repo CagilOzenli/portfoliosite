@@ -171,7 +171,7 @@ kart gösterilir (Player Movement / Interaction / Combat System / UI & Input).
 
 **Site Settings → Unreal Engine CV (PDF)** ve **Unity CV (PDF)** alanlarına ilgili PDF'leri yükle → **Publish**. `/cv` artık CV seçim sayfasıdır. İki yeni alan da boşsa eski CV yedek olarak görünür.
 
-**Certifications → Create new** ile sertifika adı, kurum, tarih, görsel, PDF ve doğrulama bağlantısı eklenebilir. Yalnızca yayınlanan belgeler ana sayfada ve About sayfasında görünür. İçerik güncelledikten sonra Cloudflare Pages build'ini yeniden çalıştır (veya mevcut deploy hook'u kullan).
+**Certifications → Create new** ile sertifika adı, kurum, tarih, görsel, PDF ve doğrulama bağlantısı eklenebilir. Sertifikaları elle sıralamak için **Display order** alanına 1, 2, 3 vb. gir ve Publish yap. Numarası olmayan sertifikalar numaralıların ardından tarih sırasıyla görünür. Yalnızca yayınlanan belgeler ana sayfada ve About sayfasında görünür. İçerik güncelledikten sonra Cloudflare Pages build'ini yeniden çalıştır (veya mevcut deploy hook'u kullan).
 
 ### 5.4 Görsel / video yükleme
 
